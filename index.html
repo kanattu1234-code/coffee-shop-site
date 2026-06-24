@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starbucks Coffee — 3D Experience</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<nav class="navbar">
+  <div class="logo">☕ STARBUCKS</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+  </ul>
+</nav>
+
+<section id="hero" class="section hero">
+  <div class="hero-text">
+    <h1>Crafted for the<br>love of coffee</h1>
+    <p>Hand-roasted beans. Bold flavor. A cup made for you.</p>
+    <a href="#menu" class="btn">Explore the Menu</a>
+  </div>
+  <div id="cup-canvas" class="cup-canvas"></div>
+  <div class="scroll-hint">scroll ↓</div>
+</section>
+
+<section id="menu" class="section menu">
+  <h2>Signature Drinks</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🍂</div>
+      <h3>Pumpkin Spice Latte</h3>
+      <p>Espresso, steamed milk, and the warmth of fall spices.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧊</div>
+      <h3>Iced Caramel Macchiato</h3>
+      <p>Vanilla syrup, milk, espresso, and caramel drizzle over ice.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🍫</div>
+      <h3>Mocha Frappuccino</h3>
+      <p>A blended treat of coffee, mocha, and whipped cream.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌿</div>
+      <h3>Matcha Green Tea Latte</h3>
+      <p>Smooth matcha blended with milk over ice or steamed.</p>
+    </div>
+  </div>
+</section>
+
+<section id="story" class="section story">
+  <div class="story-content">
+    <h2>Our Story</h2>
+    <p>Since 1971, we've been committed to ethically sourcing and roasting
+    the highest quality arabica coffee in the world. Today, with more than
+    30,000 stores in 80 markets, we are the premier roaster and retailer
+    of specialty coffee in the world.</p>
+  </div>
+</section>
+
+<section id="visit" class="section visit">
+  <h2>Visit Your Nearest Store</h2>
+  <p>Open daily from 6 AM — 9 PM</p>
+  <a href="#hero" class="btn">Back to Top</a>
+</section>
+
+<footer>
+  <p>&copy; 2026 Starbucks Coffee — 3D Concept Site. Fan-made demo, not affiliated with Starbucks Corporation.</p>
+</footer>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.js"
+  }
+}
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
