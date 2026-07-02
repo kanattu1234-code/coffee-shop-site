@@ -3,78 +3,543 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Starbucks Coffee — 3D Experience</title>
+<title>CYNEXIS — Premium Printing & Promotional Solutions Dubai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <canvas id="bg"></canvas>
 
-<nav class="navbar">
-  <div class="logo">☕ STARBUCKS</div>
+<!-- CURSOR -->
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <span class="logo-cyn">CYNE</span><span class="logo-xis">XIS</span>
+    <span class="logo-tag">PROMOTIONAL PREPARING</span>
+  </div>
   <ul class="nav-links">
-    <li><a href="#hero">Home</a></li>
-    <li><a href="#menu">Menu</a></li>
-    <li><a href="#story">Our Story</a></li>
-    <li><a href="#visit">Visit Us</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
   </ul>
+  <button class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#services" onclick="closeMobile()">Services</a></li>
+    <li><a href="#products" onclick="closeMobile()">Products</a></li>
+    <li><a href="#about" onclick="closeMobile()">About</a></li>
+    <li><a href="#contact" onclick="closeMobile()">Get a Quote</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
 <section id="hero" class="section hero">
-  <div class="hero-text">
-    <h1>Crafted for the<br>love of coffee</h1>
-    <p>Hand-roasted beans. Bold flavor. A cup made for you.</p>
-    <a href="#menu" class="btn">Explore the Menu</a>
-  </div>
-  <div id="cup-canvas" class="cup-canvas"></div>
-  <div class="scroll-hint">scroll ↓</div>
-</section>
-
-<section id="menu" class="section menu">
-  <h2>Signature Drinks</h2>
-  <div class="cards">
-    <div class="card">
-      <div class="card-icon">🍂</div>
-      <h3>Pumpkin Spice Latte</h3>
-      <p>Espresso, steamed milk, and the warmth of fall spices.</p>
+  <div class="hero-content">
+    <div class="hero-eyebrow reveal">Dubai's Premier Printing & Advertising House</div>
+    <h1 class="hero-title reveal">
+      <span class="line">We Print</span>
+      <span class="line accent-line">Your Vision.</span>
+    </h1>
+    <p class="hero-sub reveal">Custom printing, promotional gifts, signage & branding solutions — delivered fast across the UAE.</p>
+    <div class="hero-btns reveal">
+      <a href="#contact" class="btn-primary">Request a Quote</a>
+      <a href="#services" class="btn-ghost">Our Services ↓</a>
     </div>
-    <div class="card">
-      <div class="card-icon">🧊</div>
-      <h3>Iced Caramel Macchiato</h3>
-      <p>Vanilla syrup, milk, espresso, and caramel drizzle over ice.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🍫</div>
-      <h3>Mocha Frappuccino</h3>
-      <p>A blended treat of coffee, mocha, and whipped cream.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🌿</div>
-      <h3>Matcha Green Tea Latte</h3>
-      <p>Smooth matcha blended with milk over ice or steamed.</p>
+    <div class="hero-stats reveal">
+      <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Happy Clients</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">18+</span><span class="stat-label">Services</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">5★</span><span class="stat-label">Rated on Google</span></div>
     </div>
   </div>
-</section>
-
-<section id="story" class="section story">
-  <div class="story-content">
-    <h2>Our Story</h2>
-    <p>Since 1971, we've been committed to ethically sourcing and roasting
-    the highest quality arabica coffee in the world. Today, with more than
-    30,000 stores in 80 markets, we are the premier roaster and retailer
-    of specialty coffee in the world.</p>
+  <div class="hero-badge">
+    <div class="badge-ring">
+      <svg viewBox="0 0 200 200" class="badge-svg">
+        <defs>
+          <path id="circle" d="M 100,100 m -75,0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0"/>
+        </defs>
+        <text class="badge-text-circle">
+          <textPath href="#circle">CYNEXIS UAE · DEIRA DUBAI · PRINTING & ADVERTISING ·&nbsp;</textPath>
+        </text>
+      </svg>
+      <div class="badge-inner">
+        <div class="badge-logo">C</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
   </div>
 </section>
 
-<section id="visit" class="section visit">
-  <h2>Visit Your Nearest Store</h2>
-  <p>Open daily from 6 AM — 9 PM</p>
-  <a href="#hero" class="btn">Back to Top</a>
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span>Business Cards</span><span class="dot">✦</span>
+    <span>Banners & Flex</span><span class="dot">✦</span>
+    <span>T-shirt Printing</span><span class="dot">✦</span>
+    <span>3D Signages</span><span class="dot">✦</span>
+    <span>Promotional Gifts</span><span class="dot">✦</span>
+    <span>ID Card Printing</span><span class="dot">✦</span>
+    <span>Brochures & Flyers</span><span class="dot">✦</span>
+    <span>Roll-up Stands</span><span class="dot">✦</span>
+    <span>Steel Engraving</span><span class="dot">✦</span>
+    <span>Offset Printing</span><span class="dot">✦</span>
+    <span>Business Cards</span><span class="dot">✦</span>
+    <span>Banners & Flex</span><span class="dot">✦</span>
+    <span>T-shirt Printing</span><span class="dot">✦</span>
+    <span>3D Signages</span><span class="dot">✦</span>
+    <span>Promotional Gifts</span><span class="dot">✦</span>
+    <span>ID Card Printing</span><span class="dot">✦</span>
+    <span>Brochures & Flyers</span><span class="dot">✦</span>
+    <span>Roll-up Stands</span><span class="dot">✦</span>
+    <span>Steel Engraving</span><span class="dot">✦</span>
+    <span>Offset Printing</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="section services">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow reveal">What We Do</p>
+      <h2 class="section-title reveal">End-to-End Printing<br>& Branding Solutions</h2>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="6" width="32" height="36" rx="2"/><line x1="14" y1="14" x2="34" y2="14"/><line x1="14" y1="20" x2="34" y2="20"/><line x1="14" y1="26" x2="24" y2="26"/></svg>
+        </div>
+        <h3>Digital & Offset Printing</h3>
+        <p>High-quality large and small-format printing for all your business needs — brochures, flyers, letterheads and more.</p>
+        <div class="service-tags"><span>Brochures</span><span>Flyers</span><span>Letterheads</span><span>Bill Books</span></div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-num">02</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="16" width="36" height="20" rx="2"/><path d="M6 22h36M14 16V10a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v6"/><circle cx="24" cy="28" r="3"/></svg>
+        </div>
+        <h3>3D Signages & Sign Boards</h3>
+        <p>Eye-catching 3D letters, illuminated signs, and custom sign boards that make your brand impossible to miss.</p>
+        <div class="service-tags"><span>3D Letters</span><span>LED Signs</span><span>Sign Boards</span></div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-num">03</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 4L6 14v20l18 10 18-10V14L24 4z"/><path d="M24 4v30M6 14l18 10 18-10"/></svg>
+        </div>
+        <h3>Outdoor & Indoor Advertising</h3>
+        <p>Full-colour flex banners, vinyl stickers, roll-up stands, and large format prints for any space.</p>
+        <div class="service-tags"><span>Flex Banners</span><span>Roll-up Stand</span><span>Vinyl Stickers</span></div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-num">04</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="20" r="10"/><path d="M6 42c0-9.94 8.06-18 18-18s18 8.06 18 18"/></svg>
+        </div>
+        <h3>T-shirt & Embroidery</h3>
+        <p>Custom branded apparel — dry-fit polo shirts, printed tees, and detailed embroidery for corporate uniforms.</p>
+        <div class="service-tags"><span>Polo Shirts</span><span>Embroidery</span><span>Corporate Wear</span></div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-num">05</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="10" y="4" width="28" height="40" rx="3"/><line x1="16" y1="14" x2="32" y2="14"/><line x1="16" y1="20" x2="32" y2="20"/><rect x="16" y="28" width="16" height="10" rx="1"/></svg>
+        </div>
+        <h3>Promotional Gift Items</h3>
+        <p>Branded merchandise that leaves lasting impressions — bottles, power banks, bamboo products, notebooks and gift sets.</p>
+        <div class="service-tags"><span>Gift Sets</span><span>Power Banks</span><span>Eco Products</span></div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-num">06</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="8" width="32" height="32" rx="4"/><path d="M16 24h16M24 16v16"/></svg>
+        </div>
+        <h3>ID Cards & Business Cards</h3>
+        <p>Premium business cards, ID cards with lanyard, and steel plate engraving for a truly professional identity.</p>
+        <div class="service-tags"><span>Business Cards</span><span>ID Cards</span><span>Steel Engraving</span></div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-num">07</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="14" r="8"/><path d="M8 44v-4a8 8 0 0 1 8-8h4"/><circle cx="36" cy="36" r="8"/><path d="M32 36l2.5 2.5L40 32"/></svg>
+        </div>
+        <h3>Graphic Design</h3>
+        <p>Creative design services tailored to your brand — from logo concepts to full campaign artwork ready for print.</p>
+        <div class="service-tags"><span>Logo Design</span><span>Layout Design</span><span>Artwork</span></div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-num">08</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8h36v28H6zM16 42h16M24 36v6"/><circle cx="16" cy="20" r="4"/><circle cx="32" cy="20" r="4"/></svg>
+        </div>
+        <h3>CCTV Installation</h3>
+        <p>Professional CCTV camera installation and security solutions for offices, warehouses and commercial spaces.</p>
+        <div class="service-tags"><span>Camera Install</span><span>Security</span><span>Monitoring</span></div>
+      </div>
+
+    </div>
+  </div>
 </section>
 
-<footer>
-  <p>&copy; 2026 Starbucks Coffee — 3D Concept Site. Fan-made demo, not affiliated with Starbucks Corporation.</p>
+<!-- PRODUCTS SHOWCASE -->
+<section id="products" class="section products">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow reveal">Promotional Collection</p>
+      <h2 class="section-title reveal">Premium Branded<br>Merchandise</h2>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card reveal">
+        <div class="product-visual p-bottle">
+          <div class="p-shape bottle-shape">
+            <div class="bottle-body"></div>
+            <div class="bottle-neck"></div>
+            <div class="bottle-cap"></div>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3>Insulated Bottles</h3>
+          <p>500ml double-wall vacuum insulated. Keeps hot/cold for hours. Available in sublimation & matt finish.</p>
+          <span class="product-badge">Custom Logo Print</span>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-visual p-charger">
+          <div class="p-shape charger-shape">
+            <div class="charger-base"></div>
+            <div class="charger-slot"></div>
+            <div class="charge-ring"></div>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3>Bamboo Wireless Charger</h3>
+          <p>Premium eco-friendly bamboo finish. 10W fast charging, pen/pencil stand, visiting card holder.</p>
+          <span class="product-badge">Eco Friendly</span>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-visual p-gift">
+          <div class="p-shape gift-shape">
+            <div class="gift-box"></div>
+            <div class="gift-ribbon-v"></div>
+            <div class="gift-ribbon-h"></div>
+            <div class="gift-bow"></div>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3>Corporate Gift Sets</h3>
+          <p>A5 notebook with vacuum bottle, metal pen, and elegant gift box. Perfect for corporate events.</p>
+          <span class="product-badge">Event Ready</span>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-visual p-tshirt">
+          <div class="p-shape tshirt-shape">
+            <div class="shirt-body"></div>
+            <div class="shirt-collar"></div>
+            <div class="shirt-sleeve-l"></div>
+            <div class="shirt-sleeve-r"></div>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3>Polo T-Shirts</h3>
+          <p>Eco-dry moisture-wicking fabric. 100% polyester. Available S–XXL in 7 colours. Dry-fit mesh.</p>
+          <span class="product-badge">Corporate Uniform</span>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-visual p-powerbank">
+          <div class="p-shape powerbank-shape">
+            <div class="pb-body"></div>
+            <div class="pb-display"></div>
+            <div class="pb-ports"></div>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3>Travel Adaptor Powerbank</h3>
+          <p>6700mAh with wireless QI charging. Works in 150+ countries. 2 USB + Type-C. Digital battery display.</p>
+          <span class="product-badge">Global Travel</span>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-visual p-banner">
+          <div class="p-shape banner-shape">
+            <div class="banner-stand-l"></div>
+            <div class="banner-stand-r"></div>
+            <div class="banner-fabric"></div>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3>Step & Repeat Banners</h3>
+          <p>Premium fabric step-and-repeat backdrops for events, media walls, exhibitions and brand activations.</p>
+          <span class="product-badge">Event Backdrop</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section about">
+  <div class="about-bg-text">CYNEXIS</div>
+  <div class="container about-inner">
+    <div class="about-visual reveal">
+      <div class="about-3d-block">
+        <div class="block-face front">
+          <div class="press-lines">
+            <div></div><div></div><div></div><div></div><div></div>
+          </div>
+          <span>PRINT</span>
+        </div>
+        <div class="block-face right"></div>
+        <div class="block-face top"></div>
+      </div>
+      <div class="about-glow"></div>
+    </div>
+    <div class="about-text">
+      <p class="section-eyebrow reveal">Who We Are</p>
+      <h2 class="section-title reveal">Deira Dubai's Most<br>Trusted Print House</h2>
+      <p class="about-desc reveal">CYNEXIS is a full-service printing and promotional company based at Deira Park Hotel, Dubai. We serve businesses across the UAE with cutting-edge digital and offset printing, custom signage, branded merchandise, and advertising solutions.</p>
+      <p class="about-desc reveal">Our team combines speed with precision — every order meets the highest quality standards, delivered on time, every time.</p>
+      <div class="about-features reveal">
+        <div class="feature"><div class="feature-dot"></div>Fast Delivery Across Dubai</div>
+        <div class="feature"><div class="feature-dot"></div>18+ Specialised Services</div>
+        <div class="feature"><div class="feature-dot"></div>Eco-Friendly Materials Available</div>
+        <div class="feature"><div class="feature-dot"></div>Competitive Corporate Pricing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow reveal">How It Works</p>
+      <h2 class="section-title reveal">From Concept to<br>Delivered Product</h2>
+    </div>
+    <div class="process-steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-line"></div>
+        <h3>Brief Us</h3>
+        <p>Share your requirements — product, quantity, design, and deadline.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-line"></div>
+        <h3>Design & Proof</h3>
+        <p>Our designers create artwork and send you a digital proof for approval.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-line"></div>
+        <h3>Print & Produce</h3>
+        <p>Once approved, we print with precision and quality control at every step.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <div class="step-line"></div>
+        <h3>Deliver Fast</h3>
+        <p>Express delivery across Dubai and UAE — on time, every time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section testimonials">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow reveal">Client Reviews</p>
+      <h2 class="section-title reveal">What Our Clients Say</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Your services are very fast. I'm satisfied. Best printing experience I've had in Dubai."</p>
+        <div class="testi-author">
+          <div class="author-avatar">A</div>
+          <div>
+            <strong>Ahmed R.</strong>
+            <span>Dubai Business Owner</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal featured-testi">
+        <div class="stars">★★★★★</div>
+        <p>"Best advertising shop in the area. CYNEXIS printed our entire corporate package — banners, cards, uniforms. Outstanding quality."</p>
+        <div class="testi-author">
+          <div class="author-avatar">S</div>
+          <div>
+            <strong>S M Khaled Jamil</strong>
+            <span>Corporate Client</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"We ordered 500 branded gift sets for our annual event. Delivered in 3 days with perfect quality. Highly recommend CYNEXIS."</p>
+        <div class="testi-author">
+          <div class="author-avatar">M</div>
+          <div>
+            <strong>Mohammed Al F.</strong>
+            <span>Events Manager</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section contact">
+  <div class="container contact-inner">
+    <div class="contact-left reveal">
+      <p class="section-eyebrow">Get in Touch</p>
+      <h2 class="section-title">Let's Build<br>Something Great.</h2>
+      <p class="contact-sub">Reach out for quotes, bulk orders, corporate branding packages, or any print project.</p>
+      <div class="contact-details">
+        <a href="tel:+971547605053" class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.16 12 19.79 19.79 0 011.1 3.4 2 2 0 013.09 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div><strong>Phone / WhatsApp</strong><span>+971 547 605 053</span></div>
+        </a>
+        <a href="mailto:arifuluae7@gmail.com" class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div><strong>Email</strong><span>arifuluae7@gmail.com</span></div>
+        </a>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div><strong>Location</strong><span>Deira Park Hotel, Deira Dubai, UAE</span></div>
+        </div>
+        <a href="http://www.cynexisuae.com" class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          </div>
+          <div><strong>Website</strong><span>www.cynexisuae.com</span></div>
+        </a>
+      </div>
+    </div>
+    <div class="contact-right reveal">
+      <form class="contact-form" onsubmit="handleForm(event)">
+        <div class="form-group">
+          <input type="text" placeholder="Your Name" required>
+          <label>Your Name</label>
+        </div>
+        <div class="form-group">
+          <input type="email" placeholder="Email Address" required>
+          <label>Email Address</label>
+        </div>
+        <div class="form-group">
+          <input type="tel" placeholder="Phone / WhatsApp">
+          <label>Phone / WhatsApp</label>
+        </div>
+        <div class="form-group">
+          <select>
+            <option value="" disabled selected>Select a Service</option>
+            <option>Business Cards</option>
+            <option>Banners & Flex</option>
+            <option>3D Signages</option>
+            <option>T-shirt / Embroidery</option>
+            <option>Promotional Gift Items</option>
+            <option>ID Card Printing</option>
+            <option>Graphic Design</option>
+            <option>CCTV Installation</option>
+            <option>Other</option>
+          </select>
+          <label>Service Required</label>
+        </div>
+        <div class="form-group">
+          <textarea placeholder="Tell us about your project..." rows="4"></textarea>
+          <label>Project Details</label>
+        </div>
+        <button type="submit" class="btn-primary form-btn">
+          <span class="btn-text">Send Request</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-logo">
+      <span class="logo-cyn">CYNE</span><span class="logo-xis">XIS</span>
+      <p>Promotional Preparing — Dubai, UAE</p>
+    </div>
+    <div class="footer-links">
+      <h4>Services</h4>
+      <ul>
+        <li>Digital Printing</li>
+        <li>3D Signages</li>
+        <li>T-shirt & Embroidery</li>
+        <li>Promotional Gifts</li>
+        <li>CCTV Installation</li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Contact</h4>
+      <ul>
+        <li>+971 547 605 053</li>
+        <li>arifuluae7@gmail.com</li>
+        <li>Deira Park Hotel</li>
+        <li>Deira, Dubai UAE</li>
+      </ul>
+    </div>
+    <div class="footer-social">
+      <h4>Follow Us</h4>
+      <div class="social-links">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">ig</a>
+      </div>
+      <p class="footer-handle">@cynexisuae</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 CYNEXIS Promotional Preparing. All rights reserved.</p>
+    <p>Deira, Dubai, UAE</p>
+  </div>
 </footer>
+
+<div class="toast" id="toast">Message sent! We'll be in touch shortly.</div>
 
 <script type="importmap">
 {
@@ -84,5 +549,28 @@
 }
 </script>
 <script type="module" src="main.js"></script>
+<script>
+function handleForm(e) {
+  e.preventDefault();
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+  e.target.reset();
+}
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+function closeMobile() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+</script>
 </body>
 </html>
